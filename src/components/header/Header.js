@@ -2,7 +2,7 @@ export default function Header() {
   return (
     <>
       <header className="flex flex-col align-center gap-10 mb-8">
-        <button className="cursor-pointer">
+        {/* <button className="cursor-pointer">
           <svg
             width="22"
             height="22"
@@ -15,7 +15,7 @@ export default function Header() {
               fill="#ECF0F9"
             />
           </svg>
-        </button>
+        </button> */}
         <h1 className="text-white text-[42px] leading-[110%] font-medium">
           Бронирование столов
         </h1>
