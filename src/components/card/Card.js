@@ -10,7 +10,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Popover,
   PopoverContent,
@@ -46,6 +46,7 @@ function CardWithDrawer({ id, title, category, capacity, price }) {
   const [guestCount, setGuestCount] = useState(1);
   const [date, setDate] = useState();
   const [time, setTime] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
 
   const times = [
     "10:00",
@@ -69,10 +70,42 @@ function CardWithDrawer({ id, title, category, capacity, price }) {
     if (guestCount > 1) setGuestCount(guestCount - 1);
   };
 
+  // Отключаем вертикальные свайпы Telegram при открытии drawer
+  useEffect(() => {
+    const tg = window?.Telegram?.WebApp;
+
+    if (isOpen) {
+      // Отключаем свайп для закрытия mini app
+      tg?.disableVerticalSwipes?.();
+      // Фиксируем позицию viewport
+      document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.width = "100%";
+      document.body.style.top = `-${window.scrollY}px`;
+    } else {
+      // Включаем обратно при закрытии
+      tg?.enableVerticalSwipes?.();
+      const scrollY = document.body.style.top;
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.top = "";
+      window.scrollTo(0, parseInt(scrollY || "0") * -1);
+    }
+
+    return () => {
+      tg?.enableVerticalSwipes?.();
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.top = "";
+    };
+  }, [isOpen]);
+
   return (
-    <Drawer>
+    <Drawer open={isOpen} onOpenChange={setIsOpen}>
       <DrawerTrigger asChild>
-        <article className="bg-[#171717] p-5 rounded-sm cursor-pointer hover:opacity-90 transition-opacity">
+        <article className="bg-[#171717] p-5 rounded-sm cursor-pointer hover:opacity-90 transition-opacity border-l-2 border-[#356fcf]">
           <header className="flex justify-between items-center mb-5">
             <h3 className="text-white font-normal text-[12px] leading-[120%] opacity-[0.4]">
               {category}
@@ -83,47 +116,92 @@ function CardWithDrawer({ id, title, category, capacity, price }) {
           </header>
           <span className="flex items-center justify-center mb-5">
             <svg
-              width="160"
-              height="102"
-              viewBox="0 0 160 102"
+              width="200"
+              height="120"
+              viewBox="0 0 200 120"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <g clipPath="url(#clip0_4_515)">
-                <path d="M0 8C0 3.58172 3.58172 0 8 0H34V8H0Z" fill="#D8DCE5" />
-                <rect x="42" width="34" height="8" fill="#D8DCE5" />
-                <rect x="84" width="34" height="8" fill="#D8DCE5" />
-                <path
-                  d="M126 0H152C156.418 0 160 3.58172 160 8H126V0Z"
-                  fill="#D8DCE5"
-                />
-                <rect
-                  width="160"
-                  height="70"
-                  transform="translate(0 16)"
-                  fill="#D8DCE5"
-                />
-                <path
-                  opacity="0.6"
-                  d="M15.7422 74V59.3516H15.6719L11.2305 62.4688V60.3242L15.7305 57.0898H17.793V74H15.7422Z"
-                  fill="#000005"
-                />
-                <path
-                  d="M0 94H34V102H8C3.58172 102 0 98.4183 0 94Z"
-                  fill="#D8DCE5"
-                />
-                <rect x="42" y="94" width="34" height="8" fill="#D8DCE5" />
-                <rect x="84" y="94" width="34" height="8" fill="#D8DCE5" />
-                <path
-                  d="M126 94H160C160 98.4183 156.418 102 152 102H126V94Z"
-                  fill="#D8DCE5"
-                />
-              </g>
-              <defs>
-                <clipPath id="clip0_4_515">
-                  <rect width="160" height="102" fill="white" />
-                </clipPath>
-              </defs>
+              <path d="M65 25 C65 15 85 15 85 25" fill="#334155"></path>
+              <rect
+                x="62"
+                y="15"
+                width="26"
+                height="15"
+                rx="4"
+                fill="#334155"
+              ></rect>
+              <rect
+                x="98"
+                y="15"
+                width="26"
+                height="15"
+                rx="4"
+                fill="#334155"
+              ></rect>
+              <rect
+                x="134"
+                y="15"
+                width="26"
+                height="15"
+                rx="4"
+                fill="#334155"
+              ></rect>
+              <rect
+                x="62"
+                y="90"
+                width="26"
+                height="15"
+                rx="4"
+                fill="#334155"
+              ></rect>
+              <rect
+                x="98"
+                y="90"
+                width="26"
+                height="15"
+                rx="4"
+                fill="#334155"
+              ></rect>
+              <rect
+                x="134"
+                y="90"
+                width="26"
+                height="15"
+                rx="4"
+                fill="#334155"
+              ></rect>
+              <rect
+                x="50"
+                y="35"
+                width="122"
+                height="50"
+                rx="8"
+                fill="#475569"
+              ></rect>
+              <path
+                d="M35 45 C25 50 25 70 35 75"
+                stroke="#475569"
+                strokeWidth="6"
+                strokeLinecap="round"
+              ></path>
+              <path
+                d="M187 45 C197 50 197 70 187 75"
+                stroke="#475569"
+                strokeWidth="6"
+                strokeLinecap="round"
+              ></path>
+              <text
+                x="111"
+                y="70"
+                textAnchor="middle"
+                fill="white"
+                fontSize="24"
+                fontWeight="bold"
+                fontFamily="sans-serif"
+              >
+                2
+              </text>
             </svg>
           </span>
           <footer className="flex justify-between items-center">
@@ -160,7 +238,7 @@ function CardWithDrawer({ id, title, category, capacity, price }) {
         </article>
       </DrawerTrigger>
       <DrawerContent>
-        <div className="mx-auto w-full max-w-sm overflow-y-auto">
+        <div className="mx-auto w-full max-w-sm">
           <DrawerHeader>
             <DrawerTitle>
               {category} #{title}
@@ -236,7 +314,7 @@ function CardWithDrawer({ id, title, category, capacity, price }) {
                   variant="outline"
                   size="icon"
                   onClick={increment}
-                  disabled={guestCount >= 8}
+                  disabled={guestCount >= capacity}
                 >
                   +
                 </Button>

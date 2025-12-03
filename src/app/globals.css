@@ -56,6 +56,27 @@
   }
 } */
 
+/* Фиксы для Telegram Mini App */
+html,
+body {
+  overscroll-behavior: none;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Предотвращаем прыжки при открытии модальных окон */
+body.drawer-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+/* Улучшаем работу с touch событиями в Telegram WebView */
+[data-vaul-drawer-wrapper] {
+  transform-origin: top;
+  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 body {
   background-color: var(--bg-main);
   font-family: var(--font-roboto), sans-serif;
